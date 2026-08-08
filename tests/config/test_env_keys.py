@@ -14,10 +14,10 @@ pytestmark = pytest.mark.unit
 
 
 def test_provider_secret_keys_is_subset_of_all_provider_keys():
-    """密钥集合必须在「其他 provider env」的并集中（防漏列）。"""
+    """密钥集合必须在「Anthropic env」或「其他 provider env」的并集中（防漏列）。"""
     for k in PROVIDER_SECRET_KEYS:
-        if k == "ANTHROPIC_API_KEY":
-            assert k in ANTHROPIC_ENV_KEYS
+        if k.startswith("ANTHROPIC_"):
+            assert k in ANTHROPIC_ENV_KEYS, f"密钥 {k} 必须出现在 ANTHROPIC_ENV_KEYS 中"
         else:
             assert k in OTHER_PROVIDER_ENV_KEYS, f"密钥 {k} 必须出现在 OTHER_PROVIDER_ENV_KEYS 中"
 
